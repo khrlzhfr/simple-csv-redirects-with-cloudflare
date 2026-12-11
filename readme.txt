@@ -2,9 +2,9 @@
 Contributors: khrlzhfr
 Tags: redirects, redirect, csv, cloudflare, 301
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,9 @@ Zone → Single Redirect → Edit, and Zone → Zone → Read, limited to the do
 
 == Changelog ==
 
+= 1.3.1 =
+* Marked as tested with WordPress 7.2. No other changes.
+
 = 1.3.0 =
 * Import from URL: fetch the CSV rules from a web address, including Google Sheets, Google Drive and Dropbox sharing links. It is checked like an upload, and the address is remembered for the next import.
 
@@ -118,6 +121,9 @@ Zone → Single Redirect → Edit, and Zone → Zone → Read, limited to the do
 * Change log of every rule change.
 
 == Upgrade Notice ==
+
+= 1.3.1 =
+Marked as tested with WordPress 7.2.
 
 = 1.3.0 =
 CSV rules can be imported from a URL, such as a Google Sheet.

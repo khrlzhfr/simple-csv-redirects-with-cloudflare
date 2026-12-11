@@ -1,6 +1,6 @@
 # khrlzhfr Simple CSV Redirects with Cloudflare
 
-By [Khairil Zhafri](https://khrlzh.fr). Version 1.3.0. Requires WordPress 6.4+ and PHP 7.4+. Folder and text domain: `khrlzhfr-simple-csv-redirects-with-cloudflare`; main file `simple-csv-redirects-with-cloudflare.php`.
+By [Khairil Zhafri](https://khrlzh.fr). Version 1.3.1. Requires WordPress 6.4+ and PHP 7.4+. Folder and text domain: `khrlzhfr-simple-csv-redirects-with-cloudflare`; main file `simple-csv-redirects-with-cloudflare.php`.
 
 Manage redirects from **Tools → Redirects** in two ways:
 
