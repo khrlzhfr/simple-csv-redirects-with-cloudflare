@@ -12,6 +12,9 @@ final class RFCF_Config {
 
 	const DEFAULT_ROLES = [ 'administrator', 'editor' ];
 
+	/** QR code image address; {url} is replaced by the percent-encoded address of a rule's source. */
+	const DEFAULT_QR_CODE = 'https://api.qrserver.com/v1/create-qr-code/?data={url}';
+
 	private static $cache = [];
 
 	private static function raw() {
@@ -64,6 +67,38 @@ final class RFCF_Config {
 			'token'   => $token,
 			'domains' => $domains,
 		];
+	}
+
+	/**
+	 * QR code image address template, or '' when the QR code column is off
+	 * ('qr_code' => false). A template without {url} falls back to the default.
+	 */
+	public static function qr_code() {
+		$c = self::site();
+		if ( ! $c || ! array_key_exists( 'qr_code', $c ) ) {
+			return self::DEFAULT_QR_CODE;
+		}
+		if ( false === $c['qr_code'] ) {
+			return '';
+		}
+		$t = trim( (string) $c['qr_code'] );
+		return ( preg_match( '#^https?://#i', $t ) && false !== strpos( $t, '{url}' ) ) ? $t : self::DEFAULT_QR_CODE;
+	}
+
+	/**
+	 * The QR code image address for a CSV rule's source, or '' when there is none:
+	 * the column is off, or the source has a wildcard that can't be left empty.
+	 *
+	 * @param string $source Path starting with /, possibly with * wildcards.
+	 */
+	public static function qr_code_url( $source ) {
+		$template = self::qr_code();
+		$path     = str_replace( '*', '', (string) $source );
+		if ( '' === $template || '' === $path || false !== strpos( $path, '//' ) ) {
+			return '';
+		}
+		// Each * matches an empty string too, so the source without its wildcards is an address the rule redirects.
+		return str_replace( '{url}', rawurlencode( home_url( $path ) ), $template );
 	}
 
 	/** Super admins, plus users holding one of the configured roles. */

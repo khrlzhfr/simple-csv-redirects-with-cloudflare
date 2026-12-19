@@ -4,7 +4,7 @@ Tags: redirects, redirect, csv, cloudflare, 301
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,7 @@ Every change is recorded in a **Change log** with who made it, when, and the bef
 * Rules are checked from top to bottom; the first match wins.
 * Uploads are checked row by row before anything changes.
 * The file is kept in `wp-content/uploads/redirects/` (each site's own uploads folder on multisite), protected from direct downloads on Apache.
+* A QR code for each rule's source address, to print or share. Click it to open the image. It is made by goQR.me unless you name another QR code service in `wp-config.php`, or switch it off.
 
 = Cloudflare Rules =
 
@@ -43,6 +44,10 @@ This plugin can connect to the **Cloudflare API** (`https://api.cloudflare.com/c
 It sends your API token, your Cloudflare zone (domain) names or IDs, and the redirect rules you create or change. Nothing is sent if no token is configured.
 
 Cloudflare's [Terms of Use](https://www.cloudflare.com/website-terms/) and [Privacy Policy](https://www.cloudflare.com/privacypolicy/) apply.
+
+**QR codes.** The CSV Rules tab shows a QR code for each rule's source address. By default the images come from goQR.me's QR code API (`https://api.qrserver.com/v1/create-qr-code/`): when someone with access opens the CSV Rules tab, their browser requests one image per rule shown, and each request contains that rule's address on your site (for example `https://example.com/library/`). Nothing else about your site or its visitors is sent. To use another service, set `'qr_code'` in `RFCF_CONFIG` to its address with `{url}` where the address goes; set it to `false` to hide the QR codes and send nothing.
+
+goQR.me's [Terms of Service for the QR code API](https://goqr.me/legal/tos-api.html) and [privacy notes](https://goqr.me/privacy-safety-security/) apply.
 
 **Import from URL.** When someone with access uses Import from URL on the CSV Rules tab, the plugin downloads the CSV from the address they enter, for example a Google Sheet (`docs.google.com`), a file in Google Drive (`drive.google.com`) or Dropbox (`dropbox.com`). Only the request for that file is sent; nothing about your site or its visitors. It happens only when that button is used.
 
@@ -83,6 +88,9 @@ Zone → Single Redirect → Edit, and Zone → Zone → Read, limited to the do
 
 == Changelog ==
 
+= 1.4.0 =
+* CSV Rules: a QR code for each rule's source address, before the Source column. Click it to open the image in a new tab. Made by goQR.me by default; set `'qr_code'` in `RFCF_CONFIG` to use another service (`{url}` is replaced by the percent-encoded address), or to `false` to hide it.
+
 = 1.3.1 =
 * Marked as tested with WordPress 7.2. No other changes.
 
@@ -121,6 +129,9 @@ Zone → Single Redirect → Edit, and Zone → Zone → Read, limited to the do
 * Change log of every rule change.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Adds a QR code for each CSV rule, made by goQR.me by default. See External services.
 
 = 1.3.1 =
 Marked as tested with WordPress 7.2.

@@ -219,6 +219,7 @@ function rfcf_load_list_tables() {
 			return [
 				'order'       => __( 'Order', 'khrlzhfr-simple-csv-redirects-with-cloudflare' ),
 				'description' => __( 'Description', 'khrlzhfr-simple-csv-redirects-with-cloudflare' ),
+				'qr_code'     => __( 'QR code', 'khrlzhfr-simple-csv-redirects-with-cloudflare' ),
 				'source'      => __( 'Source', 'khrlzhfr-simple-csv-redirects-with-cloudflare' ),
 				'target'      => __( 'Redirect to', 'khrlzhfr-simple-csv-redirects-with-cloudflare' ),
 				'status'      => __( 'Status code', 'khrlzhfr-simple-csv-redirects-with-cloudflare' ),
@@ -227,7 +228,8 @@ function rfcf_load_list_tables() {
 		}
 
 		public function prepare_items() {
-			$this->_column_headers = [ $this->get_columns(), [], [], 'description' ];
+			$hidden                = '' === RFCF_Config::qr_code() ? [ 'qr_code' ] : [];
+			$this->_column_headers = [ $this->get_columns(), $hidden, [], 'description' ];
 
 			$per_page = 100;
 			$page     = $this->get_pagenum();
@@ -285,6 +287,19 @@ function rfcf_load_list_tables() {
 			);
 
 			return $out . $this->row_actions( $actions );
+		}
+
+		public function column_qr_code( $row ) {
+			$img = RFCF_Config::qr_code_url( $row['source'] );
+			if ( '' === $img ) {
+				return '';
+			}
+			return sprintf(
+				'<a href="%1$s" target="_blank" rel="noopener noreferrer"><img src="%1$s" alt="%2$s" loading="lazy" style="width:3em;height:3em"></a>',
+				esc_url( $img ),
+				/* translators: %s: address */
+				esc_attr( sprintf( __( 'QR code for %s', 'khrlzhfr-simple-csv-redirects-with-cloudflare' ), home_url( str_replace( '*', '', $row['source'] ) ) ) )
+			);
 		}
 
 		public function column_source( $row ) {

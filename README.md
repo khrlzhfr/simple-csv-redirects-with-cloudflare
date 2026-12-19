@@ -51,6 +51,18 @@ Blog moved,/blog/*,https://news.example.org/${1},301,yes,yes
 - If someone else changed the rules after you opened the page, your change is refused with a message rather than overwriting theirs.
 - On multisite subdirectory sites, paths are relative to the site's home (`/old-page` on `example.org/campaigns/` matches `/campaigns/old-page`).
 
+### QR codes
+
+Each rule shows a QR code of its source address on this site (wildcards dropped, so `/art*` gives `https://example.org/art`). Clicking it opens the image in a new tab. The image address comes from a template in which `{url}` is replaced by the percent-encoded address:
+
+```php
+'qr_code' => 'https://api.qrserver.com/v1/create-qr-code/?data={url}', // default (goQR.me)
+'qr_code' => 'https://qr.mcchr.org/~{url}/000000/ffffff/M.svg',        // your own generator
+'qr_code' => false,                                                   // no QR codes
+```
+
+`{url}` follows URI Template syntax (RFC 6570): the braces never occur in a real address, and the value is encoded the same way (RFC 3986), so it is safe in a query string or a path. A template that isn't an `http(s)` address or has no `{url}` falls back to the default. The default sends each rule's address to goQR.me from the browser of whoever opens the CSV Rules tab; see the readme's External services section.
+
 ### Storage
 
 One file per site in the uploads folder, `wp-content/uploads/redirects/` (`uploads/sites/{ID}/redirects/` on multisite), named with the time of the last change in ISO 8601 basic format, for example `redirects-20261122T123700Z.csv`. Every change (an upload or an edit in WordPress) writes a new file and removes the old one, so there is only ever one. Uploads are validated first; if any row has a problem, nothing changes. The folder gets an `index.php` and an `.htaccess` that blocks direct downloads on Apache (Nginx ignores `.htaccess`, but the timestamped name is hard to guess).
@@ -106,6 +118,7 @@ define( 'RFCF_CONFIG', [
 | `token` | Cloudflare API token (`cfut_…` personal, or `cfat_…` account). |
 | `domains` | Cloudflare zone names or 32-character zone IDs. Looked up through the API and cached for 12 hours. |
 | `roles` | Roles that can use Tools → Redirects. Default `[ 'administrator', 'editor' ]`. |
+| `qr_code` | QR code image address with `{url}`, or `false` to hide the QR codes. Default goQR.me. See [QR codes](#qr-codes). |
 
 ### Cloudflare API token
 

@@ -3,7 +3,7 @@
  * Plugin Name:       khrlzhfr Simple CSV Redirects with Cloudflare
  * Plugin URI:        https://github.com/khrlzhfr/simple-csv-redirects-with-cloudflare
  * Description:       Manage redirects as CSV rules in WordPress, and optionally as Cloudflare Single Redirect rules, from Tools → Redirects.
- * Version:           1.3.1
+ * Version:           1.4.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Khairil Zhafri
@@ -17,6 +17,7 @@
  *   define( 'RFCF_CONFIG', [
  *       'token'   => 'cfut_…',                               // defaults for every site
  *       'domains' => [ 'example.com' ],
+ *       'qr_code' => 'https://qr.example.org/?data={url}',   // optional: QR code service, or false
  *       3         => [ 'roles' => [ 'administrator' ] ],     // multisite: per-site overrides
  *       5         => false,                                  // multisite: off for this site
  *   ] );
@@ -50,7 +51,7 @@ if ( defined( 'RFCF_FILE' ) ) {
 }
 
 define( 'RFCF_FILE', __FILE__ );
-define( 'RFCF_VERSION', '1.3.1' );
+define( 'RFCF_VERSION', '1.4.0' );
 
 require_once __DIR__ . '/includes/class-rfcf-config.php';
 require_once __DIR__ . '/includes/class-rfcf-csv.php';
